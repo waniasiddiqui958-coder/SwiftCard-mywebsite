@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — SwiftCart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">Swift<span>Cart</span></a>
+  <div class="navbar-actions">
+    <button class="cart-btn" onclick="openCart()">🛒 <span class="cart-count">0</span></button>
+    <button class="hamburger">☰</button>
+  </div>
+</nav>
+<div class="cart-overlay"></div>
+<div class="cart-sidebar">
+  <div class="cart-header"><h3>🛒 Cart</h3><button class="close-cart" onclick="closeCart()">✕</button></div>
+  <div class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span class="cart-grand-total">Rs 0</span></div>
+    <a href="checkout.html" class="btn btn-primary btn-full">Checkout</a>
+  </div>
+</div>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">Swift<span>Cart</span></div>
+    <h1 class="auth-title">Welcome back</h1>
+    <p class="auth-sub">Sign in to your account to continue</p>
+
+    <button class="social-btn">
+      <span style="font-size:1.2rem;">G</span> Continue with Google
+    </button>
+    <button class="social-btn">
+      <span style="font-size:1.2rem;">f</span> Continue with Facebook
+    </button>
+
+    <div class="form-divider">or sign in with email</div>
+
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input type="email" class="form-control" placeholder="ahmed@example.com" id="loginEmail">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-control" placeholder="Enter your password" id="loginPass">
+      <div style="text-align:right; margin-top:0.4rem;">
+        <a href="#" style="font-size:0.82rem; color:var(--primary);">Forgot password?</a>
+      </div>
+    </div>
+    <label class="form-check" style="margin-bottom:1.5rem;">
+      <input type="checkbox"> Remember me for 30 days
+    </label>
+
+    <button class="btn btn-primary btn-full btn-lg" onclick="doLogin()">Sign In</button>
+
+    <div class="auth-footer">
+      Don't have an account? <a href="register.html">Create one →</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  if (!email || !validateEmail(email)) {
+    showToast('Please enter a valid email', 'error'); return;
+  }
+  if (!pass || pass.length < 6) {
+    showToast('Password must be at least 6 characters', 'error'); return;
+  }
+  showToast('Signing in...', 'info');
+  setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+}
+</script>
+</body>
+</html>

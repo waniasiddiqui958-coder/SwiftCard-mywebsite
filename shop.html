@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — SwiftCart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">Swift<span>Cart</span></a>
+  <div class="navbar-links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="navbar-actions">
+    <button class="cart-btn" onclick="openCart()">🛒 Cart <span class="cart-count">0</span></button>
+    <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+    <button class="hamburger">☰</button>
+  </div>
+</nav>
+
+<div class="cart-overlay"></div>
+<div class="cart-sidebar">
+  <div class="cart-header"><h3>🛒 Your Cart</h3><button class="close-cart" onclick="closeCart()">✕</button></div>
+  <div class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span class="cart-grand-total">Rs 0</span></div>
+    <a href="checkout.html" class="btn btn-primary btn-full btn-lg">Checkout →</a>
+  </div>
+</div>
+
+<div class="page-content">
+  <div class="container" style="padding-top:2rem;">
+    <!-- Header -->
+    <div style="margin-bottom:2rem;">
+      <h1 class="section-title">All Products</h1>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span>Shop</span>
+      </div>
+    </div>
+
+    <div class="shop-layout">
+      <!-- SIDEBAR FILTERS -->
+      <aside class="shop-sidebar">
+        <div style="font-family:var(--font-head); font-size:1rem; font-weight:700; margin-bottom:1.5rem;">🔧 Filters</div>
+
+        <div class="filter-section">
+          <div class="filter-title">Category</div>
+          <label class="filter-option"><span><input type="checkbox" checked> All</span></label>
+          <label class="filter-option"><span><input type="checkbox"> Electronics</span><span class="filter-count">124</span></label>
+          <label class="filter-option"><span><input type="checkbox"> Fashion</span><span class="filter-count">380</span></label>
+          <label class="filter-option"><span><input type="checkbox"> Home & Living</span><span class="filter-count">210</span></label>
+          <label class="filter-option"><span><input type="checkbox"> Sports</span><span class="filter-count">98</span></label>
+          <label class="filter-option"><span><input type="checkbox"> Beauty</span><span class="filter-count">156</span></label>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-title">Price Range</div>
+          <div style="font-size:0.85rem; color:rgba(255,255,255,0.5); margin-bottom:0.5rem;">Rs 0 — Rs 50,000</div>
+          <input type="range" class="range-slider" min="0" max="50000" value="50000" id="priceRange" oninput="document.getElementById('priceVal').textContent='Rs '+parseInt(this.value).toLocaleString()">
+          <div style="font-size:0.85rem; color:var(--primary); margin-top:0.3rem;" id="priceVal">Rs 50,000</div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-title">Rating</div>
+          <label class="filter-option"><input type="radio" name="rating"> ⭐⭐⭐⭐⭐ &amp; up</label>
+          <label class="filter-option"><input type="radio" name="rating"> ⭐⭐⭐⭐ &amp; up</label>
+          <label class="filter-option"><input type="radio" name="rating"> ⭐⭐⭐ &amp; up</label>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-title">Availability</div>
+          <label class="filter-option"><input type="checkbox" checked> In Stock</label>
+          <label class="filter-option"><input type="checkbox"> On Sale</label>
+        </div>
+
+        <button class="btn btn-outline btn-full btn-sm" style="margin-top:0.5rem;">Clear Filters</button>
+      </aside>
+
+      <!-- PRODUCTS -->
+      <div>
+        <div class="shop-top">
+          <div style="font-size:0.9rem; color:rgba(255,255,255,0.5);">Showing <strong style="color:white;">128</strong> products</div>
+          <div style="display:flex; gap:0.7rem; align-items:center; flex-wrap:wrap;">
+            <input type="text" class="form-control" placeholder="🔍 Search products..." style="width:220px; padding:0.6rem 1rem;">
+            <select class="sort-select">
+              <option>Sort: Featured</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+              <option>Newest First</option>
+              <option>Top Rated</option>
+            </select>
+          </div>
+        </div>
+        <div class="products-grid" id="shop-products"></div>
+
+        <!-- Pagination -->
+        <div style="display:flex; justify-content:center; gap:0.5rem; margin-top:3rem; flex-wrap:wrap;">
+          <button class="btn btn-dark btn-sm">← Prev</button>
+          <button class="btn btn-primary btn-sm">1</button>
+          <button class="btn btn-dark btn-sm">2</button>
+          <button class="btn btn-dark btn-sm">3</button>
+          <button class="btn btn-dark btn-sm">4</button>
+          <button class="btn btn-dark btn-sm">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom" style="border-top:none; padding-top:0;">
+    <span>© 2024 SwiftCart. All rights reserved.</span>
+    <div class="payment-icons">
+      <span class="payment-icon">JazzCash</span>
+      <span class="payment-icon">EasyPaisa</span>
+      <span class="payment-icon">COD</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+const allProducts = [
+  { id:1, name:'Wireless Earbuds Pro', category:'Electronics', price:4999, originalPrice:7999, rating:4.8, reviews:234, badge:'Sale' },
+  { id:2, name:'Slim Fit Casual Shirt', category:'Fashion', price:1299, originalPrice:1999, rating:4.5, reviews:112, badge:'Sale' },
+  { id:3, name:'Smart Watch Series 5', category:'Electronics', price:8999, originalPrice:12999, rating:4.7, reviews:89, badge:'Sale' },
+  { id:4, name:'Running Sneakers', category:'Sports', price:3499, rating:4.6, reviews:156, badge:null },
+  { id:5, name:'Ceramic Coffee Mug Set', category:'Home', price:899, rating:4.4, reviews:67, badge:'New' },
+  { id:6, name:'Backpack Urban Pro', category:'Fashion', price:2799, originalPrice:3999, rating:4.9, reviews:203, badge:'Sale' },
+  { id:7, name:'Bluetooth Speaker', category:'Electronics', price:2499, rating:4.5, reviews:178, badge:'New' },
+  { id:8, name:'Sunglasses Classic', category:'Fashion', price:1599, originalPrice:2499, rating:4.3, reviews:94, badge:'Sale' },
+  { id:9, name:'Yoga Mat Premium', category:'Sports', price:1899, rating:4.7, reviews:145, badge:null },
+  { id:10, name:'Desk Lamp LED', category:'Home', price:1199, rating:4.2, reviews:78, badge:'New' },
+  { id:11, name:'Moisturizer SPF50', category:'Beauty', price:799, originalPrice:1299, rating:4.6, reviews:312, badge:'Sale' },
+  { id:12, name:'Laptop Sleeve 15"', category:'Electronics', price:999, rating:4.4, reviews:201, badge:null },
+];
+document.getElementById('shop-products').innerHTML = allProducts.map(buildProductCard).join('');
+</script>
+</body>
+</html>

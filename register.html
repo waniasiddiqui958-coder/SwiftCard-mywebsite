@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — SwiftCart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">Swift<span>Cart</span></a>
+  <div class="navbar-actions">
+    <button class="cart-btn" onclick="openCart()">🛒 <span class="cart-count">0</span></button>
+  </div>
+</nav>
+<div class="cart-overlay"></div>
+<div class="cart-sidebar">
+  <div class="cart-header"><h3>🛒 Cart</h3><button class="close-cart" onclick="closeCart()">✕</button></div>
+  <div class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span class="cart-grand-total">Rs 0</span></div>
+  </div>
+</div>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">Swift<span>Cart</span></div>
+    <h1 class="auth-title">Create account</h1>
+    <p class="auth-sub">Join SwiftCart and start shopping smarter</p>
+
+    <button class="social-btn"><span>G</span> Sign up with Google</button>
+    <div class="form-divider">or create with email</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">First Name</label>
+        <input type="text" class="form-control" placeholder="Ahmed" id="rFirst">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Name</label>
+        <input type="text" class="form-control" placeholder="Khan" id="rLast">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-control" placeholder="ahmed@example.com" id="rEmail">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Phone (optional)</label>
+      <input type="tel" class="form-control" placeholder="+92 300 1234567" id="rPhone">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-control" placeholder="Min. 8 characters" id="rPass">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Confirm Password</label>
+      <input type="password" class="form-control" placeholder="Repeat password" id="rPass2">
+    </div>
+    <label class="form-check" style="margin-bottom:1.5rem; font-size:0.85rem;">
+      <input type="checkbox" id="rAgree"> I agree to the <a href="#" style="color:var(--primary);">Terms</a> and <a href="#" style="color:var(--primary);">Privacy Policy</a>
+    </label>
+
+    <button class="btn btn-primary btn-full btn-lg" onclick="doRegister()">Create Account</button>
+
+    <div class="auth-footer">Already have an account? <a href="login.html">Sign in →</a></div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+function doRegister() {
+  const first = document.getElementById('rFirst').value.trim();
+  const email = document.getElementById('rEmail').value.trim();
+  const pass = document.getElementById('rPass').value;
+  const pass2 = document.getElementById('rPass2').value;
+  const agree = document.getElementById('rAgree').checked;
+  if (!first) { showToast('Please enter your name', 'error'); return; }
+  if (!validateEmail(email)) { showToast('Enter a valid email', 'error'); return; }
+  if (pass.length < 8) { showToast('Password must be 8+ characters', 'error'); return; }
+  if (pass !== pass2) { showToast('Passwords do not match', 'error'); return; }
+  if (!agree) { showToast('Please accept the terms', 'error'); return; }
+  showToast('Account created! Welcome to SwiftCart 🎉', 'success');
+  setTimeout(() => window.location.href = 'index.html', 1500);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwiftCart — Premium Online Shopping</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">Swift<span>Cart</span></a>
+  <div class="navbar-links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="navbar-actions">
+    <button class="icon-btn" onclick="window.location='shop.html'" title="Search">🔍</button>
+    <button class="icon-btn" title="Wishlist">🤍</button>
+    <button class="cart-btn" onclick="openCart()">🛒 Cart <span class="cart-count">0</span></button>
+    <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+    <button class="hamburger">☰</button>
+  </div>
+</nav>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay"></div>
+<div class="cart-sidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="close-cart" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span class="cart-grand-total">Rs 0</span>
+    </div>
+    <a href="checkout.html" class="btn btn-primary btn-full btn-lg">Proceed to Checkout →</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">⚡ New Arrivals Every Week</div>
+      <h1 class="hero-title">Shop Fast.<br>Live <span>Swift.</span></h1>
+      <p class="hero-text">Discover thousands of premium products at unbeatable prices. Fashion, Electronics, Home & more — all in one place.</p>
+      <div class="hero-actions">
+        <a href="shop.html" class="btn btn-primary btn-lg">Shop Now →</a>
+        <a href="about.html" class="btn btn-outline btn-lg">Our Story</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">50K+</div><div class="stat-label">Products</div></div>
+        <div class="stat-item"><div class="stat-num">200K+</div><div class="stat-label">Customers</div></div>
+        <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-label">Rating</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Shop by Category</h2>
+    <p class="section-sub">Find exactly what you're looking for</p>
+    <div class="categories-grid">
+      <a href="shop.html?cat=electronics" class="category-card">
+        <div class="category-icon">📱</div>
+        <div class="category-name">Electronics</div>
+        <div class="category-count">1,240 items</div>
+      </a>
+      <a href="shop.html?cat=fashion" class="category-card">
+        <div class="category-icon">👗</div>
+        <div class="category-name">Fashion</div>
+        <div class="category-count">3,800 items</div>
+      </a>
+      <a href="shop.html?cat=home" class="category-card">
+        <div class="category-icon">🏠</div>
+        <div class="category-name">Home & Living</div>
+        <div class="category-count">2,100 items</div>
+      </a>
+      <a href="shop.html?cat=sports" class="category-card">
+        <div class="category-icon">⚽</div>
+        <div class="category-name">Sports</div>
+        <div class="category-count">980 items</div>
+      </a>
+      <a href="shop.html?cat=beauty" class="category-card">
+        <div class="category-icon">💄</div>
+        <div class="category-name">Beauty</div>
+        <div class="category-count">1,560 items</div>
+      </a>
+      <a href="shop.html?cat=books" class="category-card">
+        <div class="category-icon">📚</div>
+        <div class="category-name">Books</div>
+        <div class="category-count">4,200 items</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section" style="background: var(--dark-2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="d-flex align-center justify-between mb-4" style="flex-wrap:wrap; gap:1rem;">
+      <div>
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-sub">Hand-picked for you</p>
+      </div>
+      <a href="shop.html" class="btn btn-outline">View All →</a>
+    </div>
+    <div class="products-grid" id="featured-products"></div>
+  </div>
+</section>
+
+<!-- BANNER -->
+<section class="section">
+  <div class="container">
+    <div class="banner">
+      <div>
+        <div class="hero-badge" style="background:rgba(255,255,255,0.2); border-color:rgba(255,255,255,0.4); color:white;">⏰ Limited Time</div>
+        <div class="banner-title">Get 30% OFF<br>Your First Order</div>
+        <p class="banner-text">Use code <strong>SWIFT30</strong> at checkout. New customers only.</p>
+        <a href="shop.html" class="btn btn-accent btn-lg">Claim Offer →</a>
+      </div>
+      <div style="font-size:8rem; opacity:0.2;">🛍️</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section class="section">
+  <div class="container">
+    <div class="d-flex align-center justify-between mb-4" style="flex-wrap:wrap; gap:1rem;">
+      <div>
+        <h2 class="section-title">New Arrivals</h2>
+        <p class="section-sub">Fresh drops this week</p>
+      </div>
+      <a href="shop.html" class="btn btn-outline">See All →</a>
+    </div>
+    <div class="products-grid" id="new-products"></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" style="background: var(--dark-2); border-top:1px solid var(--border);">
+  <div class="container">
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:1.5rem; text-align:center;">
+      <div>
+        <div style="font-size:2.5rem; margin-bottom:1rem;">🚚</div>
+        <div style="font-family:var(--font-head); font-weight:700; margin-bottom:0.3rem;">Free Delivery</div>
+        <div class="text-muted" style="font-size:0.88rem;">On orders above Rs 2,000</div>
+      </div>
+      <div>
+        <div style="font-size:2.5rem; margin-bottom:1rem;">↩️</div>
+        <div style="font-family:var(--font-head); font-weight:700; margin-bottom:0.3rem;">Easy Returns</div>
+        <div class="text-muted" style="font-size:0.88rem;">30-day hassle-free returns</div>
+      </div>
+      <div>
+        <div style="font-size:2.5rem; margin-bottom:1rem;">🔒</div>
+        <div style="font-family:var(--font-head); font-weight:700; margin-bottom:0.3rem;">Secure Payment</div>
+        <div class="text-muted" style="font-size:0.88rem;">100% secure transactions</div>
+      </div>
+      <div>
+        <div style="font-size:2.5rem; margin-bottom:1rem;">💬</div>
+        <div style="font-family:var(--font-head); font-weight:700; margin-bottom:0.3rem;">24/7 Support</div>
+        <div class="text-muted" style="font-size:0.88rem;">Always here to help</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Swift<span>Cart</span></div>
+      <p class="footer-text">Pakistan's fastest growing online marketplace. Quality products, swift delivery, unbeatable prices.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">f</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">tw</a>
+        <a href="#" class="social-link">yt</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Shop</div>
+      <div class="footer-links">
+        <a href="shop.html">All Products</a>
+        <a href="shop.html?cat=electronics">Electronics</a>
+        <a href="shop.html?cat=fashion">Fashion</a>
+        <a href="shop.html?cat=home">Home & Living</a>
+        <a href="shop.html?sale=1">Sale</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Company</div>
+      <div class="footer-links">
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Blog</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Help</div>
+      <div class="footer-links">
+        <a href="#">FAQ</a>
+        <a href="#">Track Order</a>
+        <a href="#">Returns</a>
+        <a href="#">Shipping Info</a>
+        <a href="#">Size Guide</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 SwiftCart. All rights reserved.</span>
+    <div class="payment-icons">
+      <span class="payment-icon">JazzCash</span>
+      <span class="payment-icon">EasyPaisa</span>
+      <span class="payment-icon">COD</span>
+      <span class="payment-icon">VISA</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+// Sample products data
+const products = [
+  { id:1, name:'Wireless Earbuds Pro', category:'Electronics', price:4999, originalPrice:7999, rating:4.8, reviews:234, badge:'Sale', img:'https://via.placeholder.com/400/1a1a1a/ff3b00?text=🎧' },
+  { id:2, name:'Slim Fit Casual Shirt', category:'Fashion', price:1299, originalPrice:1999, rating:4.5, reviews:112, badge:'Sale', img:'https://via.placeholder.com/400/1a1a1a/ff3b00?text=👔' },
+  { id:3, name:'Smart Watch Series 5', category:'Electronics', price:8999, originalPrice:12999, rating:4.7, reviews:89, badge:'Sale', img:'https://via.placeholder.com/400/1a1a1a/ff3b00?text=⌚' },
+  { id:4, name:'Running Sneakers', category:'Sports', price:3499, rating:4.6, reviews:156, badge:null, img:'https://via.placeholder.com/400/1a1a1a/ff3b00?text=👟' },
+  { id:5, name:'Ceramic Coffee Mug Set', category:'Home', price:899, rating:4.4, reviews:67, badge:'New', img:'https://via.placeholder.com/400/1a1a1a/ff3b00?text=☕' },
+  { id:6, name:'Backpack Urban Pro', category:'Fashion', price:2799, originalPrice:3999, rating:4.9, reviews:203, badge:'Sale', img:'https://via.placeholder.com/400/1a1a1a/ff3b00?text=🎒' },
+  { id:7, name:'Bluetooth Speaker', category:'Electronics', price:2499, rating:4.5, reviews:178, badge:'New', img:'https://via.placeholder.com/400/1a1a1a/ff3b00?text=🔊' },
+  { id:8, name:'Sunglasses Classic', category:'Fashion', price:1599, originalPrice:2499, rating:4.3, reviews:94, badge:'Sale', img:'https://via.placeholder.com/400/1a1a1a/ff3b00?text=🕶' },
+];
+
+document.getElementById('featured-products').innerHTML = products.slice(0,4).map(buildProductCard).join('');
+document.getElementById('new-products').innerHTML = products.slice(4,8).map(buildProductCard).join('');
+</script>
+</body>
+</html>
